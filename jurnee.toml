@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jurnee_ai"
+version = "0.1.0"
+description = "An AI agent personalized to you to help you land your dream role."
+authors = [
+    { name = "Haris Jilani", email = "hjilani739@gmail.com" }
+]
+dependencies = [
+    "langchain>=0.2.0",
+    "langchain-google-genai>=1.0.0",
+    "langchain-community>=0.2.0", # Used for LangSearch and other tools
+    # Add any other core dependencies here
+]
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "mypy"
+]
+
+[tool.hatch.build.targets.sdist]
+packages = ["src/jurnee_ai"]
+
+[tool.black]
+line-length = 88
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules --doctest-report-ndiff -vv"
