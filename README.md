@@ -17,24 +17,21 @@ The Jurnee AI website hosts Jurnee and allows users to interact with the AI agen
 
 ## BACK-END PROJECT STRUCTURE
 ├── my_web_agent/
-│   ├── data/
-│   │   ├── raw/
-│   │   ├── interim/
-│   │   └── processed/
-│   ├── notebooks/
 │   ├── src/
 │   │   ├── agents/            # Defines the LangChain agent (Jurnee)'s logic.
 │   │   ├── data_processing/
+│   │   │   ├── raw/
+│   │   │   ├── interim/
+│   │   │   └── processed/
 │   │   ├── models/            # Defines how to interact with the Gemini model.
+│   │   ├── notebooks/
 │   │   ├── tools/             # Web tools, scrapers, API clients for Jurnee.
-│   │   │   └── utils/
+│   │   │   ├── utils/
+│   │   │   └── prompts/              # Prompt templates for the agent
+│   │   ├── reports/
+│   │   ├── tests/
 │   │   ├── __init__.py
 │   │   ├── main.py
-│   ├── models/
-│   ├── reports/
-│   ├── tests/
-│   ├── tools/                    # Configuration and definitions for external tools
-│   │   └── prompts/              # Prompt templates for the agent
 │   ├── .env.template
 │   ├── .gitignore
 │   ├── pyproject.toml
