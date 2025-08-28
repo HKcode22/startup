@@ -15,6 +15,42 @@ The Jurnee AI website hosts Jurnee and allows users to interact with the AI agen
 - *Google Gemini*: Provides the core reasoning and natural language processing capabilities.
 - *LangSearch*: Enables Jurnee to perform web searches and gather real-time information.
 
+## TECH STACK
+- Python (back-end)
+- React (front-end)
+- Gemini (LLM model)
+- LangChain (agentic framework)
+- LangSearch (web search API + rerank API)
+- PostgreSQL (database)
+- Supabase (hosts PostgreSQL)
+- Supabase Storage (storage for scraped data)
+
+## ARCHITECTURE FLOW
+1. React frontend (Vercel, free tier)
+    - User signs up / logs in.
+    - User submits query (“I want to be a back-end developer at Google.”) and attaches resume.
+    - Workspace is generated and summarized results are displayed.
+
+2. FastAPI backend (Render, Railway, or Fly.io free tier)
+    - Handles API requests from frontend.
+    - Manages authentication (JWT).
+    - Talks to PostgreSQL for structured data (users, workspace(s), resources, and jobs).
+    - Fetches unstructured content (scraped web pages, uploaded files) from Supabase Storage.
+    - Calls Gemini API (via LangChain + LangSearch) for summarization + semantic search.
+
+3. PostgreSQL (Neon free tier)
+    - Stores user accounts, workspace(s), resources, and job data.
+    - Very cheap, scalable horizontally for MVP.
+    - Use pgvector to store vector embeddings.
+
+4. Supabase Storage (Free tier)
+    - Stores raw HTML dumps, PDFs, or other scraped documents.
+    - Simple integration with Python + Supabase SDK.
+
+5. Gemini + LangChain + LangSearch
+    - Handles natural language summarization.
+    - Semantic search over scraped content.
+
 ## BACK-END PROJECT STRUCTURE
 ├── my_web_agent/
 │   ├── src/
@@ -46,6 +82,9 @@ The Jurnee AI website hosts Jurnee and allows users to interact with the AI agen
 
 ## TESTING
 To run the project's test suite, use pytest.
+
+## STORAGE
+Supabase (Postgres) + Supabase Storage (for scraped text).
 
 ## DEPLOYMENT WORKFLOW
 Front-end (React) → Deploy on Vercel or Netlify.
