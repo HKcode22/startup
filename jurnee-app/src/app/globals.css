@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --j-font-sans: var(--font-jakarta);
+  --j-gold: #c7a64c;
+  --j-gold-muted: #a7812c;
+  --j-gold-dark: #5a420f;
+  --j-turquoise: #a8efe6;
+  --j-turquoise-strong: #6fd8cb;
+  --j-ink: #05070d;
+  --j-ink-soft: #11182a;
+  --j-stone: #f2efe5;
+  --j-cloud: #f8f7f1;
+  --j-border: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  font-family: var(--j-font-sans), "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html.dark {
+  color-scheme: dark;
+  --surface: #05060a;
+  --surface-elevated: #101525;
+  --surface-muted: #151b30;
+  --surface-contrast: #f8f7f1;
+  --text-primary: #f6f8ff;
+  --text-muted: rgba(255, 255, 255, 0.74);
+  --border-soft: rgba(255, 255, 255, 0.09);
+  --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.55);
+  --agent-surface: #fdfbf6;
+  --workspace-surface: #0a0e18;
+}
+
+html.light {
+  --surface: #fdfbf6;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f1efe7;
+  --surface-contrast: #0d101d;
+  --text-primary: #0d101d;
+  --text-muted: rgba(9, 9, 14, 0.68);
+  --border-soft: rgba(5, 7, 13, 0.12);
+  --shadow-soft: 0 16px 45px rgba(15, 22, 56, 0.08);
+  --agent-surface: #05070d;
+  --workspace-surface: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--surface);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --font-sans: var(--j-font-sans);
+}
+
+body {
+  background: var(--surface);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.glass-panel {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.golden-text {
+  color: var(--j-gold);
+}
+
+.focus-ring {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(167, 129, 44, 0.3);
+}
+
+.scroll-area {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+.scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
